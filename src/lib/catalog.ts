@@ -71,6 +71,9 @@ export const CATALOG = rawCatalog as unknown as CatalogShape;
 
 export function uiIconUrl(icon: string | undefined | null): string {
   if (!icon) return "";
+  // Ảnh nhân vật/vũ khí đã có sẵn dạng WebP trong thư mục riêng
+  if (icon.startsWith("UI_AvatarIcon_")) return assetUrl(`/game-icons/characters/${icon}.webp`);
+  if (icon.startsWith("UI_EquipIcon_")) return assetUrl(`/game-icons/weapons/${icon}.webp`);
   return assetUrl(`/game-icons/ui/${icon}.png`);
 }
 
