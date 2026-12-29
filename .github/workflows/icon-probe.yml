@@ -1,0 +1,26 @@
+name: Icon probe (temporary)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probe icon hosts
+        run: |
+          for u in https://gi.yatta.moe/assets/UI/UI_ItemIcon_202.png https://gi.yatta.moe/assets/UI/monster/UI_MonsterIcon_Hili_None_01.png https://enka.network/ui/UI_ItemIcon_202.png; do
+            echo "$u -> $(curl -s -o /dev/null -w '%{http_code} %{size_download}' -m 20 "$u")"
+          done
+      - name: Run icon prefetch
+        run: python3 scripts/prefetch-game-icons.py
+      - name: Count icons
+        run: |
+          echo "ui: $(ls public/game-icons/ui | wc -l) monster: $(ls public/game-icons/monster 2>/dev/null | wc -l)"
