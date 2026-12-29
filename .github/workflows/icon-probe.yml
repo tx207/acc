@@ -1,6 +1,8 @@
 name: Icon probe (temporary)
 
 on:
+  push:
+    branches: [arena/fa9394ca-acc]
   workflow_dispatch:
 
 permissions:
