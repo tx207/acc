@@ -5,8 +5,8 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # Build lại hằng tuần để lấy icon/dữ liệu mới sau mỗi bản cập nhật game
-    - cron: "0 3 * * 1"
+    # Chạy mỗi ngày; job "gate" chỉ cho build khi đủ chu kỳ 50 ngày
+    - cron: "0 3 * * *"
 
 permissions:
   contents: read
@@ -18,7 +18,37 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - name: Kiểm tra chu kỳ 50 ngày
+        id: check
+        env:
+          EVENT: ${{ github.event_name }}
+          ANCHOR_DATE: "2026-12-29"
+          PERIOD_DAYS: "50"
+        run: |
+          if [[ "$EVENT" != "schedule" ]]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "Sự kiện $EVENT: build ngay."
+            exit 0
+          fi
+          anchor=$(date -u -d "$ANCHOR_DATE" +%s)
+          now=$(date -u +%s)
+          days=$(( (now - anchor) / 86400 ))
+          if (( days > 0 && days % PERIOD_DAYS == 0 )); then
+            run=true
+          else
+            run=false
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "Đã $days ngày kể từ $ANCHOR_DATE; build khi là bội số của $PERIOD_DAYS -> run=$run"
+
   build:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
