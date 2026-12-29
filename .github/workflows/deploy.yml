@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Build lại hằng tuần để lấy icon/dữ liệu mới sau mỗi bản cập nhật game
+    - cron: "0 3 * * 1"
 
 permissions:
   contents: read
@@ -29,6 +32,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Download game icons
+        run: python3 scripts/prefetch-game-icons.py
 
       - name: Set GitHub Pages base path
         id: base-path
