@@ -1,5 +1,7 @@
 // Kiểu dữ liệu & tiện ích dùng phía client cho Bản đồ Teyvat.
 
+import { assetUrl } from "@/lib/assets";
+
 export type MapMeta = {
   mapId: number;
   mapVersion: string;
@@ -61,7 +63,7 @@ export const ROUTE_COLORS = [
   "#65a30d",
 ];
 
-export const labelIconUrl = (id: number) => `/map/icons/${id}.png`;
+export const labelIconUrl = (id: number) => assetUrl(`/map/icons/${id}.png`);
 
 /** Số giờ tài nguyên hồi lại (0 = chỉ thu một lần, không hồi) */
 export function refreshHours(label: LabelInfo): number {
@@ -134,7 +136,7 @@ export type PointsBin = {
  */
 export async function loadPoints(): Promise<PointsBin> {
   try {
-    const res = await fetch("/map/points.bin", { cache: "force-cache" });
+    const res = await fetch(assetUrl("/map/points.bin"), { cache: "force-cache" });
     if (res.ok) {
       const buf = await res.arrayBuffer();
       if (buf.byteLength > 16) return decodeBin(new Int32Array(buf));
@@ -142,7 +144,7 @@ export async function loadPoints(): Promise<PointsBin> {
   } catch {
     /* rơi về JSON */
   }
-  const res = await fetch("/map/points.json", { cache: "force-cache" });
+  const res = await fetch(assetUrl("/map/points.json"), { cache: "force-cache" });
   const json = (await res.json()) as PointsFile;
   const byLabel = new Map<number, PointArr>();
   let total = 0;

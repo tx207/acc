@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import LocalSettings from "@/components/LocalSettings";
+import { assetUrl } from "@/lib/assets";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   LOCAL_DATA_KEY,
@@ -1295,7 +1296,7 @@ function AccountUpgradeComposer({ onAdd }: { onAdd: (lines: string[]) => void })
                   className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left hover:bg-violet-50"
                 >
                   <GameIcon
-                    src={choice.kind === "character" ? `/game-icons/characters/${choice.item.icon}.webp` : `/game-icons/weapons/${choice.item.icon}.webp`}
+                    src={assetUrl(choice.kind === "character" ? `/game-icons/characters/${choice.item.icon}.webp` : `/game-icons/weapons/${choice.item.icon}.webp`)}
                     alt={choice.item.name}
                     size={28}
                     rarity={choice.item.rank}
@@ -1403,9 +1404,9 @@ function TaskRow({
   const avatar = t.subjectType === "character" ? matchAvatar(t.subject) : null;
   const weapon = t.subjectType === "weapon" ? matchWeapon(t.subject) : null;
   const iconSrc = avatar
-    ? `/game-icons/characters/${avatar.icon}.webp`
+    ? assetUrl(`/game-icons/characters/${avatar.icon}.webp`)
     : weapon
-      ? `/game-icons/weapons/${weapon.icon}.webp`
+      ? assetUrl(`/game-icons/weapons/${weapon.icon}.webp`)
       : disp.icon;
   const [expanded, setExpanded] = useState(false);
   return (

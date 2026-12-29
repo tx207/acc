@@ -4,6 +4,7 @@ import "leaflet/dist/leaflet.css";
 import type { LeafletMouseEvent, Map as LMap } from "leaflet";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { AccountFarmPlan } from "@/lib/calc";
+import { assetUrl } from "@/lib/assets";
 import {
   LOCAL_CHANGE_EVENT,
   LOCAL_DATA_KEY,
@@ -219,9 +220,9 @@ export default function MapView({ accounts, combined, todayKey, flash, request }
     (async () => {
       try {
         const [m, l, a, p] = await Promise.all([
-          fetch("/map/meta.json", { cache: "force-cache" }).then((r) => r.json() as Promise<MapMeta>),
-          fetch("/map/labels.json", { cache: "force-cache" }).then((r) => r.json() as Promise<LabelsFile>),
-          fetch("/map/anchors.json", { cache: "force-cache" }).then((r) => r.json() as Promise<Anchor[]>),
+          fetch(assetUrl("/map/meta.json"), { cache: "force-cache" }).then((r) => r.json() as Promise<MapMeta>),
+          fetch(assetUrl("/map/labels.json"), { cache: "force-cache" }).then((r) => r.json() as Promise<LabelsFile>),
+          fetch(assetUrl("/map/anchors.json"), { cache: "force-cache" }).then((r) => r.json() as Promise<Anchor[]>),
           loadPoints(),
         ]);
         if (dead) return;
@@ -771,7 +772,7 @@ export default function MapView({ accounts, combined, todayKey, flash, request }
       });
       L.control.zoom({ position: "bottomright", zoomInTitle: "Phóng to", zoomOutTitle: "Thu nhỏ" }).addTo(map);
       // Prepackaged tiles are static files, so the map works without an API or database.
-      L.tileLayer(`/map/tiles/${meta.mapVersion}/{z}/{x}_{y}.webp`, {
+      L.tileLayer(assetUrl(`/map/tiles/${meta.mapVersion}/{z}/{x}_{y}.webp`), {
         tileSize: 256,
         minNativeZoom: meta.minZoom,
         maxNativeZoom: meta.maxZoom,

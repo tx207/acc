@@ -34,7 +34,23 @@ Mở `http://127.0.0.1:8080`. Thư mục `out/` là website tĩnh, có thể ph�
 bash scripts/build-static.sh --archive
 ```
 
-Lệnh này tạo `genshin-farm-static.tar.gz`; giải nén và phục vụ các tệp bên trong bằng HTTP localhost. Ảnh/tile bản đồ đã đóng gói trong thư mục web tĩnh. Không có dữ liệu cá nhân nào nằm trong bản build: dữ liệu nằm trong trình duyệt của người dùng.
+Lệnh này tạo `genshin-farm-static.tar.gz`; giải nén và phục vụ các tệp bên trong bằng HTTP localhost. Không có dữ liệu cá nhân nào nằm trong bản build: dữ liệu nằm trong trình duyệt của người dùng.
+
+## Deploy lên GitHub Pages
+
+Workflow `.github/workflows/deploy.yml` tự build thư mục `out/` và deploy khi push lên `main`, hoặc có thể chạy thủ công từ tab **Actions**.
+
+1. Trong repository, vào **Settings → Pages → Build and deployment** và chọn **Source: GitHub Actions**. Đây là bước cần làm một lần vì không thể bật qua mã nguồn.
+2. Push workflow lên `main`; GitHub Actions sẽ tạo artifact và deploy, không cần branch `gh-pages`.
+
+Với project page `owner/repo`, workflow tự đặt base path `/repo`; với repo `owner.github.io`, base path để trống. Để kiểm tra bản build giống project page local:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/ten-repo npm run build
+touch out/.nojekyll
+```
+
+Lưu ý: repo hiện chưa chứa `public/map/tiles`, `public/map/icons`, `public/game-icons/ui` và `public/game-icons/monster`. Nếu cần bản đồ và icon đầy đủ, hãy tải/đồng bộ các asset này bằng các script trong `scripts/` trước khi build và commit chúng.
 
 ## Cài vào menu ứng dụng Kali GNOME
 

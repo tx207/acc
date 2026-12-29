@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { createBackup, restoreBackup } from "@/lib/local-store";
+import { assetUrl } from "@/lib/assets";
 
 export default function LocalSettings() {
   const fileInput = useRef<HTMLInputElement>(null);
@@ -105,7 +106,7 @@ export default function LocalSettings() {
         <p className="mt-2 text-xs leading-5 text-slate-600">
           Tải file cài đặt và chạy một lần từ thư mục project hoặc thư mục web tĩnh đã build. Menu GNOME sẽ có mục Genshin Farm Manager; khi chạy chỉ cần Python 3 và trình duyệt.
         </p>
-        <a href="/genshin-farm-linux.sh" download className="mt-3 inline-block rounded bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800">
+        <a href={assetUrl("/genshin-farm-linux.sh")} download className="mt-3 inline-block rounded bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800">
           Tải trình cài đặt Linux (.sh)
         </a>
         <pre className="mt-3 overflow-x-auto rounded bg-slate-900 p-2.5 text-[11px] leading-5 text-slate-100">{"chmod +x genshin-farm-linux.sh\n./genshin-farm-linux.sh /duong/dan/toi/project-hoac-out"}</pre>

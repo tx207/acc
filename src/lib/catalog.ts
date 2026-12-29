@@ -1,4 +1,5 @@
 import rawCatalog from "@/data/genshin-catalog.json";
+import { assetUrl } from "@/lib/assets";
 
 export type CatalogMonsterRef = {
   id: string;
@@ -70,12 +71,12 @@ export const CATALOG = rawCatalog as unknown as CatalogShape;
 
 export function uiIconUrl(icon: string | undefined | null): string {
   if (!icon) return "";
-  return `/game-icons/ui/${icon}.png`;
+  return assetUrl(`/game-icons/ui/${icon}.png`);
 }
 
 export function monsterIconUrl(icon: string | undefined | null): string {
   if (!icon) return "";
-  return `/game-icons/monster/${icon}.png`;
+  return assetUrl(`/game-icons/monster/${icon}.png`);
 }
 
 export const DAY_VI: Record<string, string> = {
