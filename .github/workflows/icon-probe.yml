@@ -19,10 +19,10 @@ jobs:
       - name: Probe icon hosts
         run: |
           for u in https://gi.yatta.moe/assets/UI/UI_ItemIcon_202.png https://gi.yatta.moe/assets/UI/monster/UI_MonsterIcon_Hili_None_01.png https://enka.network/ui/UI_ItemIcon_202.png; do
-            echo "$u -> $(curl -s -o /dev/null -w '%{http_code} %{size_download}' -m 20 "$u")"
+            echo "::error::$u -> $(curl -s -o /dev/null -w '%{http_code} %{size_download}' -m 20 "$u")"
           done
       - name: Run icon prefetch
-        run: python3 scripts/prefetch-game-icons.py
+        run: python3 scripts/prefetch-game-icons.py 2>&1 | tail -c 1500 | sed "s/^/::error::/"
       - name: Count icons
         run: |
-          echo "ui: $(ls public/game-icons/ui | wc -l) monster: $(ls public/game-icons/monster 2>/dev/null | wc -l)"
+          echo "::error::ui: $(ls public/game-icons/ui | wc -l) monster: $(ls public/game-icons/monster 2>/dev/null | wc -l)"; exit 1
